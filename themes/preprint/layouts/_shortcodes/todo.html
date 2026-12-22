@@ -1,0 +1,6 @@
+{{- /* A visible reminder in the preview; stops the real build. */ -}}
+{{- if hugo.IsProduction -}}
+  {{- errorf "Fill in before publishing: %q in %s" (.Get 0) .Page.File.Path -}}
+{{- end -}}
+<mark>{{ .Get 0 }}</mark>
+{{- /* trim */ -}}

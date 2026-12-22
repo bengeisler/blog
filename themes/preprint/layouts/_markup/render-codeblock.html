@@ -1,0 +1,4 @@
+<div class="code">
+{{- with .Attributes.file }}<div class="file">{{ . }}</div>{{ end -}}
+{{- (transform.HighlightCodeBlock .).Wrapped -}}
+</div>

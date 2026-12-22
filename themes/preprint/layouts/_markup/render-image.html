@@ -1,0 +1,18 @@
+{{- /* Absolute URLs, so that images also work in feed readers. A title becomes a caption. */ -}}
+{{- $src := .Destination | safeURL -}}
+{{- $url := urls.Parse .Destination -}}
+{{- with .PageInner.Resources.Get $url.Path -}}
+  {{- $src = .Permalink -}}
+  {{- with $url.Fragment }}{{ $src = printf "%s#%s" $src . }}{{ end -}}
+{{- else -}}
+  {{- if not $url.IsAbs -}}
+    {{- $src = strings.TrimPrefix "/" .Destination | absURL -}}
+  {{- end -}}
+{{- end -}}
+{{- if and .IsBlock .Title -}}
+<figure><img src="{{ $src }}" alt="{{ .PlainText }}"><figcaption>{{ .Page.RenderString .Title }}</figcaption></figure>
+{{- else if .IsBlock -}}
+<figure><img src="{{ $src }}" alt="{{ .PlainText }}"></figure>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}">
+{{- end -}}

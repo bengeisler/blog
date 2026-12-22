@@ -1,0 +1,2 @@
+{{- /* Every article, newest first. Shared by the home page and the feed. */ -}}
+{{- return (where site.RegularPages "Section" "blog").ByDate.Reverse -}}

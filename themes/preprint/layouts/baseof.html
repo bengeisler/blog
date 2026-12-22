@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Params.intro | default .Description | default site.Params.description | plainify }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+  {{- end }}
+  <link rel="preload" href="{{ "fonts/XCharter-Roman.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{- with resources.Get "main.css" | resources.ExecuteAsTemplate "main.css" . | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+  {{- with resources.Get "keys.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+  {{- if and .IsPage (in .Content "footnote-ref") }}
+  {{- with resources.Get "footnotes.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+  {{- end }}
+</head>
+<body>
+  <header class="site">
+    <a class="name" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav>
+      {{- $page := . }}
+      {{- range site.Menus.main }}
+      {{- if or .Page (not .PageRef) }}{{/* leave out drafts */}}
+      <a href="{{ .URL | relURL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      {{- end }}
+    </nav>
+  </header>
+  <main{{ with .Params.htmlLang }} lang="{{ . }}"{{ end }}>
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{- with site.Menus.footer }}
+  <footer class="site" lang="de">
+    {{- range . }}
+    <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "footer" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </footer>
+  {{- end }}
+</body>
+</html>

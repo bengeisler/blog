@@ -1,0 +1,14 @@
+{{- /* Buttons to the older (left) and newer (right) article, where there is one. */ -}}
+{{- $posts := partial "posts.html" . }}
+{{- $older := $posts.Prev . }}
+{{- $newer := $posts.Next . }}
+{{- if or $older $newer }}
+<nav class="siblings" aria-label="More articles">
+  {{- with $older }}
+  <a class="older" rel="prev" href="{{ .RelPermalink }}"><small>← Previous</small> {{ .Title }}</a>
+  {{- end }}
+  {{- with $newer }}
+  <a class="newer" rel="next" href="{{ .RelPermalink }}"><small>Next →</small> {{ .Title }}</a>
+  {{- end }}
+</nav>
+{{- end }}

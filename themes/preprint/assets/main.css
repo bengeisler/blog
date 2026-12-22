@@ -1,0 +1,410 @@
+@font-face {
+  font-family: "XCharter";
+  src: url('{{ "fonts/XCharter-Roman.woff2" | relURL }}') format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "XCharter";
+  src: url('{{ "fonts/XCharter-Italic.woff2" | relURL }}') format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "XCharter";
+  src: url('{{ "fonts/XCharter-Bold.woff2" | relURL }}') format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "XCharter";
+  src: url('{{ "fonts/XCharter-BoldItalic.woff2" | relURL }}') format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fffefb;
+  --ink: #1a1a1a;
+  --faded: #666;
+  --rule: #d9d6cf;
+  --tint: #f4f2eb;
+  --accent: #2f6b4f;
+  --string: #85560f;
+  --number: #33608c;
+  color-scheme: light dark;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1b19;
+    --ink: #dcd8d0;
+    --faded: #9a958c;
+    --rule: #403d38;
+    --tint: #282623;
+    --accent: #8fc3a5;
+    --string: #d9b578;
+    --number: #94b9dc;
+  }
+  /* Drawings with dark lines: ![…](drawing.svg#invert) */
+  img[src$="#invert"] {
+    filter: invert(0.89) hue-rotate(180deg); /* white becomes the page colour */
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  font: 1.125rem/1.45 "XCharter", Charter, "Bitstream Charter", Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 1.5rem;
+  hanging-punctuation: first;
+  overflow-wrap: break-word; /* long words and URLs must not make the page scroll sideways */
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Site header */
+
+header.site {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-bottom: 3rem;
+}
+header.site nav {
+  display: flex;
+  gap: 1rem;
+}
+.site a {
+  text-decoration: none;
+}
+.site a:hover,
+.site [aria-current] {
+  text-decoration: underline 1.5px var(--accent);
+}
+
+/* Site footer, at the bottom of the window on short pages */
+
+footer.site {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 4rem;
+  font-size: 0.85rem;
+  color: var(--faded);
+}
+
+/* List of articles */
+
+.posts {
+  list-style: none;
+  padding: 0;
+}
+.posts li {
+  margin-bottom: 1.25rem;
+}
+.posts time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--faded);
+}
+.posts a {
+  font-size: 1.4rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.posts a:hover {
+  text-decoration: underline 1.5px var(--accent);
+}
+
+/* Article */
+
+article > header {
+  margin-bottom: 1.5rem;
+}
+article > header time {
+  font-size: 0.85rem;
+  color: var(--faded);
+}
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 {
+  margin-bottom: 0.25rem;
+  font-size: 1.7rem;
+}
+h2, h3, h4 {
+  margin: 2rem 0 0.75rem;
+}
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+h4 { font-size: 1rem; font-style: italic; font-weight: 400; }
+:is(h2, h3, h4) > a {
+  text-decoration: none;
+}
+
+.intro {
+  margin-bottom: 1.75rem;
+  font-size: 1.1em;
+  line-height: 1.4;
+}
+
+p, ul, ol, dl, blockquote {
+  margin-bottom: 0.75em;
+}
+pre, table, figure {
+  margin-bottom: 1rem;
+}
+p, li {
+  text-wrap: pretty;
+}
+ul, ol {
+  padding-left: 1.5rem;
+}
+li > :is(ul, ol) {
+  margin-bottom: 0;
+}
+blockquote {
+  margin-inline: 2rem;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+code {
+  font: 0.8em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  hyphens: none;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--tint);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+p code {
+  line-height: 0; /* keep the baseline grid */
+  overflow-wrap: anywhere;
+}
+pre code {
+  padding: 0;
+  font-size: 1em;
+  line-height: inherit;
+  background: none;
+}
+pre {
+  overflow-x: auto;
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75em;
+  line-height: 1.45;
+  background: var(--tint);
+}
+.code {
+  margin-bottom: 1rem;
+}
+.code pre {
+  margin: 0;
+}
+/* Long lines widen the box into the right margin, up to 100 characters, before it scrolls. */
+article > .code {
+  width: max-content;
+  min-width: 100%;
+  max-width: min(47rem, 100% + (100vw - 100%) / 2 - 1.25rem);
+}
+.file {
+  width: 0; /* a long file name does not widen the box */
+  min-width: 100%;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 4px 4px 0 0;
+  font: 0.7rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color: var(--faded);
+  background: var(--tint);
+}
+.file + .highlight pre {
+  border-radius: 0 0 4px 4px;
+}
+
+/* Syntax highlighting: keywords, strings, numbers and constants, comments. The rest stays plain. */
+.chroma :is(.k, .kd, .kn, .kr, .ow) { color: var(--accent); font-weight: 700; }
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s1, .s2, .se, .sh, .sx, .sr, .ss) { color: var(--string); }
+.chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo, .kc, .no) { color: var(--number); }
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: var(--faded); font-style: italic; }
+
+/* Tables as in a paper: horizontal rules only */
+table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-block: 1px solid var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  padding: 0.2rem 0.75rem;
+}
+th {
+  text-align: left;
+  border-bottom: 1px solid var(--ink);
+}
+
+figure {
+  margin-block: 1.5rem;
+  text-align: center;
+}
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85em;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--faded);
+}
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  margin: 1.5rem 0;
+  border: 0;
+  text-align: center;
+}
+hr::before {
+  content: "* * *";
+}
+
+/* After an article */
+.siblings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.siblings a {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  line-height: 1.3;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.siblings a:hover {
+  border-color: var(--accent);
+}
+.siblings small {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--faded);
+}
+.siblings .newer {
+  grid-column: 2; /* stays on the right when it is alone */
+  text-align: right;
+}
+
+/* Footnotes */
+sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+.footnote-ref, .footnote-backref {
+  text-decoration: none;
+}
+.footnote-ref {
+  position: relative;
+  color: var(--accent);
+}
+.footnote-ref::after { /* a larger target for fingers */
+  content: "";
+  position: absolute;
+  inset: -0.6rem -0.5rem;
+}
+.footnote-ref:hover,
+.footnote-ref[aria-expanded="true"] {
+  text-decoration: underline;
+}
+aside.footnote {
+  margin: 0 0 0.75rem;
+  border-left: 1px solid var(--accent);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+aside.footnote ol {
+  margin: 0;
+  padding-left: 1.75rem;
+}
+aside.footnote li > :last-child {
+  margin-bottom: 0;
+}
+.footnotes {
+  margin-top: 2.5rem;
+  font-size: 0.85em;
+}
+.footnotes hr {
+  width: 6rem;
+  margin: 0 0 0.75rem;
+  border-top: 1px solid var(--ink);
+}
+.footnotes hr::before {
+  content: none;
+}
+.footnotes p {
+  margin-bottom: 0.25rem;
+}
+
+mark { /* the todo shortcode */
+  background: #ffe08a;
+  color: #1a1a1a;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 36rem) {
+  html { font-size: 1rem; }
+  header.site { column-gap: 0.75rem; }
+  header.site nav { gap: 0.75rem; }
+  p, li { hyphens: auto; } /* only short lines need it */
+  blockquote { margin-inline: 1rem; }
+}
+
+@media print {
+  .site, .siblings, aside.footnote { display: none; }
+  html { font-size: 11pt; background: none; }
+  body { max-width: none; padding: 0; }
+  article > .code { max-width: 100%; }
+}

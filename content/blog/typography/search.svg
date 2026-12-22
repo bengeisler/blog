@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="196" viewBox="0 0 460 196" font-family="Charter, Georgia, serif" font-size="21" text-anchor="middle" fill="#1a1a1a">
+  <rect x="6" y="6" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="34" y="37">1</text>
+  <rect x="62" y="6" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="90" y="37">3</text>
+  <rect x="118" y="6" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="146" y="37">4</text>
+  <rect x="174" y="6" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="202" y="37">6</text>
+  <rect x="230" y="6" width="56" height="48" fill="#dedbd3" stroke="#1a1a1a"/>
+  <text x="258" y="37">7</text>
+  <rect x="286" y="6" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="314" y="37">9</text>
+  <rect x="342" y="6" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="370" y="37">12</text>
+  <rect x="398" y="6" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="426" y="37">15</text>
+  <rect x="6" y="6" width="448" height="48" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+  <rect x="6" y="74" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="34" y="105">1</text>
+  <rect x="62" y="74" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="90" y="105">3</text>
+  <rect x="118" y="74" width="56" height="48" fill="#dedbd3" stroke="#1a1a1a"/>
+  <text x="146" y="105">4</text>
+  <rect x="174" y="74" width="56" height="48" fill="none" stroke="#1a1a1a"/>
+  <text x="202" y="105">6</text>
+  <rect x="230" y="74" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="258" y="105" fill="#aaa">7</text>
+  <rect x="286" y="74" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="314" y="105" fill="#aaa">9</text>
+  <rect x="342" y="74" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="370" y="105" fill="#aaa">12</text>
+  <rect x="398" y="74" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="426" y="105" fill="#aaa">15</text>
+  <rect x="6" y="74" width="224" height="48" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+  <rect x="6" y="142" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="34" y="173" fill="#aaa">1</text>
+  <rect x="62" y="142" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="90" y="173" fill="#aaa">3</text>
+  <rect x="118" y="142" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="146" y="173" fill="#aaa">4</text>
+  <rect x="174" y="142" width="56" height="48" fill="#dedbd3" stroke="#1a1a1a"/>
+  <text x="202" y="173">6</text>
+  <rect x="230" y="142" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="258" y="173" fill="#aaa">7</text>
+  <rect x="286" y="142" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="314" y="173" fill="#aaa">9</text>
+  <rect x="342" y="142" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="370" y="173" fill="#aaa">12</text>
+  <rect x="398" y="142" width="56" height="48" fill="none" stroke="#d9d6cf"/>
+  <text x="426" y="173" fill="#aaa">15</text>
+  <rect x="174" y="142" width="56" height="48" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,4 @@
+name = "Preprint"
+license = "MIT"
+description = "A minimal, paper-like theme for practical writing. The only script opens footnotes in place."
+min_version = "0.158.0"
